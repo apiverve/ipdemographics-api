@@ -15,7 +15,8 @@ const api = new ipdemographicsAPI({
 
 // Example query
 var query = {
-  ip: "173.172.81.20"
+  ip: "173.172.81.20",
+  details: false
 };
 
 // Make the API request using callback

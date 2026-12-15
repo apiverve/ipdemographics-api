@@ -30,7 +30,7 @@ class ipdemographicsWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/ipdemographics';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"ip":{"type":"string","required":true,"format":"ip"}};
+        this.validationRules = {"ip":{"type":"string","required":true,"format":"ip"},"details":{"type":"boolean","required":false,"default":false}};
     }
 
     /**

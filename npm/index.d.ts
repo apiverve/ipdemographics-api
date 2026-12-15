@@ -30,6 +30,7 @@ declare module '@apiverve/ipdemographics' {
       demographics: Demographics;
       acsYear:      number | null;
       formatted:    Formatted;
+      details:      Details;
   }
   
   interface Demographics {
@@ -41,6 +42,33 @@ declare module '@apiverve/ipdemographics' {
       collegeEducatedPct:    number | null;
       unemploymentRate:      number | null;
       homeOwnershipRate:     number | null;
+  }
+  
+  interface Details {
+      households:       number | null;
+      age:              Age;
+      commute:          Commute;
+      broadbandPct:     number | null;
+      healthInsuredPct: number | null;
+      povertyRate:      number | null;
+      otherLanguagePct: number | null;
+      veteranPct:       number | null;
+      giniIndex:        number | null;
+      medianYearBuilt:  number | null;
+      rentBurdenPct:    number | null;
+  }
+  
+  interface Age {
+      under18Pct: number | null;
+      over65Pct:  number | null;
+  }
+  
+  interface Commute {
+      meanMinutes:      number | null;
+      driveAlonePct:    number | null;
+      publicTransitPct: number | null;
+      walkedPct:        number | null;
+      workFromHomePct:  number | null;
   }
   
   interface Formatted {
