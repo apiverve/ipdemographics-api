@@ -15,7 +15,7 @@ use APIVerve\Ipdemographics\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['ip' => '173.172.81.20']);
+ * $response = $client->execute(['ip' => '173.172.81.20', 'details' => true]);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,8 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'ip' => ['type' => 'string', 'required' => true, 'format' => 'ip']
+        'ip' => ['type' => 'string', 'required' => true, 'format' => 'ip'],
+        'details' => ['type' => 'boolean', 'required' => false]
     ];
 
     /**
