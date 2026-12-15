@@ -46,6 +46,9 @@ namespace APIVerve.API.IPDemographics
 
         [JsonProperty("formatted")]
         public Formatted Formatted { get; set; }
+
+        [JsonProperty("details")]
+        public Details Details { get; set; }
     }
 
     public partial class Demographics
@@ -69,10 +72,73 @@ namespace APIVerve.API.IPDemographics
         public double? CollegeEducatedPct { get; set; }
 
         [JsonProperty("unemploymentRate")]
-        public double? UnemploymentRate { get; set; }
+        public long? UnemploymentRate { get; set; }
 
         [JsonProperty("homeOwnershipRate")]
         public double? HomeOwnershipRate { get; set; }
+    }
+
+    public partial class Details
+    {
+        [JsonProperty("households")]
+        public long? Households { get; set; }
+
+        [JsonProperty("age")]
+        public Age Age { get; set; }
+
+        [JsonProperty("commute")]
+        public Commute Commute { get; set; }
+
+        [JsonProperty("broadbandPct")]
+        public double? BroadbandPct { get; set; }
+
+        [JsonProperty("healthInsuredPct")]
+        public double? HealthInsuredPct { get; set; }
+
+        [JsonProperty("povertyRate")]
+        public double? PovertyRate { get; set; }
+
+        [JsonProperty("otherLanguagePct")]
+        public double? OtherLanguagePct { get; set; }
+
+        [JsonProperty("veteranPct")]
+        public long? VeteranPct { get; set; }
+
+        [JsonProperty("giniIndex")]
+        public double? GiniIndex { get; set; }
+
+        [JsonProperty("medianYearBuilt")]
+        public long? MedianYearBuilt { get; set; }
+
+        [JsonProperty("rentBurdenPct")]
+        public double? RentBurdenPct { get; set; }
+    }
+
+    public partial class Age
+    {
+        [JsonProperty("under18Pct")]
+        public double? Under18Pct { get; set; }
+
+        [JsonProperty("over65Pct")]
+        public double? Over65Pct { get; set; }
+    }
+
+    public partial class Commute
+    {
+        [JsonProperty("meanMinutes")]
+        public double? MeanMinutes { get; set; }
+
+        [JsonProperty("driveAlonePct")]
+        public double? DriveAlonePct { get; set; }
+
+        [JsonProperty("publicTransitPct")]
+        public double? PublicTransitPct { get; set; }
+
+        [JsonProperty("walkedPct")]
+        public double? WalkedPct { get; set; }
+
+        [JsonProperty("workFromHomePct")]
+        public double? WorkFromHomePct { get; set; }
     }
 
     public partial class Formatted

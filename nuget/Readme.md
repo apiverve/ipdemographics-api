@@ -1,7 +1,7 @@
 IP Demographics API
 ============
 
-IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null.
+IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.IPDemographics.svg)](https://www.nuget.org/packages/APIVerve.API.IPDemographics)
@@ -60,7 +60,8 @@ class Program
         var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new IPDemographicsQueryOptions {
-            Ip = "173.172.81.20"
+            Ip = "173.172.81.20",
+            Details = true
         };
 
         // Make the API call
@@ -124,7 +125,8 @@ public class Example
         var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new IPDemographicsQueryOptions {
-            Ip = "173.172.81.20"
+            Ip = "173.172.81.20",
+            Details = true
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -156,7 +158,8 @@ public class Example
         var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new IPDemographicsQueryOptions {
-            Ip = "173.172.81.20"
+            Ip = "173.172.81.20",
+            Details = true
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -193,7 +196,8 @@ public class Example
         var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new IPDemographicsQueryOptions {
-            Ip = "173.172.81.20"
+            Ip = "173.172.81.20",
+            Details = true
         };
 
         try
@@ -249,7 +253,8 @@ public class Example
         apiClient.SetRetryDelay(2000);     // Wait 2 seconds between retries
 
         var queryOptions = new IPDemographicsQueryOptions {
-            Ip = "173.172.81.20"
+            Ip = "173.172.81.20",
+            Details = true
         };
 
         try
@@ -290,7 +295,8 @@ apiClient.AddCustomHeader("X-Custom-Header", "custom-value");
 apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new IPDemographicsQueryOptions {
-    Ip = "173.172.81.20"
+    Ip = "173.172.81.20",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -316,7 +322,8 @@ apiClient.SetLogger(message =>
 });
 
 var queryOptions = new IPDemographicsQueryOptions {
-    Ip = "173.172.81.20"
+    Ip = "173.172.81.20",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -334,7 +341,8 @@ apiClient.SetMaxRetries(3);           // Retry up to 3 times (default: 0, max: 3
 apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (default: 1000ms)
 
 var queryOptions = new IPDemographicsQueryOptions {
-    Ip = "173.172.81.20"
+    Ip = "173.172.81.20",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -346,7 +354,8 @@ The API client implements `IDisposable` for proper resource cleanup:
 
 ```csharp
 var queryOptions = new IPDemographicsQueryOptions {
-    Ip = "173.172.81.20"
+    Ip = "173.172.81.20",
+    Details = true
 };
 
 using (var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]"))
@@ -366,33 +375,55 @@ using (var apiClient = new IPDemographicsAPIClient("[YOUR_API_KEY]"))
   "status": "ok",
   "error": null,
   "data": {
-    "ip": "8.8.8.8",
+    "ip": "173.172.81.20",
     "location": {
-      "zip": "94043",
-      "city": "Mountain View",
-      "state": "California",
-      "stateCode": "CA",
+      "zip": "68512",
+      "city": "Lincoln",
+      "state": "Nebraska",
+      "stateCode": "NE",
       "country": "United States",
       "countryCode": "US",
-      "latitude": 37.4056,
-      "longitude": -122.0775,
-      "timezone": "America/Los_Angeles"
+      "latitude": 40.7579,
+      "longitude": -96.6962,
+      "timezone": "America/Chicago"
     },
     "demographics": {
-      "population": 81234,
-      "medianAge": 34.5,
-      "medianHouseholdIncome": 142567,
-      "perCapitaIncome": 78234,
-      "medianHomeValue": 1875000,
-      "collegeEducatedPct": 68.3,
-      "unemploymentRate": 3.2,
-      "homeOwnershipRate": 45.6
+      "population": 13802,
+      "medianAge": 38.8,
+      "medianHouseholdIncome": 104448,
+      "perCapitaIncome": 57038,
+      "medianHomeValue": 322400,
+      "collegeEducatedPct": 51.1,
+      "unemploymentRate": 3,
+      "homeOwnershipRate": 65.6
     },
-    "acsYear": 2022,
+    "acsYear": 2024,
     "formatted": {
-      "medianHouseholdIncome": "$142,567",
-      "perCapitaIncome": "$78,234",
-      "medianHomeValue": "$1,875,000"
+      "medianHouseholdIncome": "$104,448",
+      "perCapitaIncome": "$57,038",
+      "medianHomeValue": "$322,400"
+    },
+    "details": {
+      "households": 5841,
+      "age": {
+        "under18Pct": 21.3,
+        "over65Pct": 18.8
+      },
+      "commute": {
+        "meanMinutes": 20.3,
+        "driveAlonePct": 74.4,
+        "publicTransitPct": 0.1,
+        "walkedPct": 0.3,
+        "workFromHomePct": 13.9
+      },
+      "broadbandPct": 96.3,
+      "healthInsuredPct": 95.7,
+      "povertyRate": 6.6,
+      "otherLanguagePct": 12.1,
+      "veteranPct": 6,
+      "giniIndex": 0.4227,
+      "medianYearBuilt": 2000,
+      "rentBurdenPct": 23.8
     }
   }
 }

@@ -67,7 +67,8 @@ namespace APIVerve.API.IPDemographics
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "ip", new ValidationRule { Type = "string", Required = true, Format = "ip" } }
+            { "ip", new ValidationRule { Type = "string", Required = true, Format = "ip" } },
+            { "details", new ValidationRule { Type = "boolean", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>

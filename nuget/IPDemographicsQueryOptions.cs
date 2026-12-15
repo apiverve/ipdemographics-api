@@ -15,5 +15,11 @@ namespace APIVerve.API.IPDemographics
         /// </summary>
         [JsonProperty("ip")]
         public string Ip { get; set; }
+
+        /// <summary>
+        /// Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden
+        /// </summary>
+        [JsonProperty("details")]
+        public bool? Details { get; set; }
     }
 }
