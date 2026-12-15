@@ -61,6 +61,7 @@ class IpdemographicsData {
   IpdemographicsDataDemographics? demographics;
   num? acsYear;
   IpdemographicsDataFormatted? formatted;
+  IpdemographicsDataDetails? details;
 
   IpdemographicsData({
     this.ip,
@@ -68,6 +69,7 @@ class IpdemographicsData {
     this.demographics,
     this.acsYear,
     this.formatted,
+    this.details,
   });
 
   factory IpdemographicsData.fromJson(Map<String, dynamic> json) => IpdemographicsData(
@@ -76,6 +78,7 @@ class IpdemographicsData {
       demographics: json['demographics'] != null ? IpdemographicsDataDemographics.fromJson(json['demographics']) : null,
       acsYear: json['acsYear'],
       formatted: json['formatted'] != null ? IpdemographicsDataFormatted.fromJson(json['formatted']) : null,
+      details: json['details'] != null ? IpdemographicsDataDetails.fromJson(json['details']) : null,
     );
 }
 
@@ -166,14 +169,98 @@ class IpdemographicsDataFormatted {
     );
 }
 
+class IpdemographicsDataDetails {
+  num? households;
+  IpdemographicsDataDetailsAge? age;
+  IpdemographicsDataDetailsCommute? commute;
+  num? broadbandPct;
+  num? healthInsuredPct;
+  num? povertyRate;
+  num? otherLanguagePct;
+  num? veteranPct;
+  num? giniIndex;
+  num? medianYearBuilt;
+  num? rentBurdenPct;
+
+  IpdemographicsDataDetails({
+    this.households,
+    this.age,
+    this.commute,
+    this.broadbandPct,
+    this.healthInsuredPct,
+    this.povertyRate,
+    this.otherLanguagePct,
+    this.veteranPct,
+    this.giniIndex,
+    this.medianYearBuilt,
+    this.rentBurdenPct,
+  });
+
+  factory IpdemographicsDataDetails.fromJson(Map<String, dynamic> json) => IpdemographicsDataDetails(
+      households: json['households'],
+      age: json['age'] != null ? IpdemographicsDataDetailsAge.fromJson(json['age']) : null,
+      commute: json['commute'] != null ? IpdemographicsDataDetailsCommute.fromJson(json['commute']) : null,
+      broadbandPct: json['broadbandPct'],
+      healthInsuredPct: json['healthInsuredPct'],
+      povertyRate: json['povertyRate'],
+      otherLanguagePct: json['otherLanguagePct'],
+      veteranPct: json['veteranPct'],
+      giniIndex: json['giniIndex'],
+      medianYearBuilt: json['medianYearBuilt'],
+      rentBurdenPct: json['rentBurdenPct'],
+    );
+}
+
+class IpdemographicsDataDetailsAge {
+  num? under18Pct;
+  num? over65Pct;
+
+  IpdemographicsDataDetailsAge({
+    this.under18Pct,
+    this.over65Pct,
+  });
+
+  factory IpdemographicsDataDetailsAge.fromJson(Map<String, dynamic> json) => IpdemographicsDataDetailsAge(
+      under18Pct: json['under18Pct'],
+      over65Pct: json['over65Pct'],
+    );
+}
+
+class IpdemographicsDataDetailsCommute {
+  num? meanMinutes;
+  num? driveAlonePct;
+  num? publicTransitPct;
+  num? walkedPct;
+  num? workFromHomePct;
+
+  IpdemographicsDataDetailsCommute({
+    this.meanMinutes,
+    this.driveAlonePct,
+    this.publicTransitPct,
+    this.walkedPct,
+    this.workFromHomePct,
+  });
+
+  factory IpdemographicsDataDetailsCommute.fromJson(Map<String, dynamic> json) => IpdemographicsDataDetailsCommute(
+      meanMinutes: json['meanMinutes'],
+      driveAlonePct: json['driveAlonePct'],
+      publicTransitPct: json['publicTransitPct'],
+      walkedPct: json['walkedPct'],
+      workFromHomePct: json['workFromHomePct'],
+    );
+}
+
 class IpdemographicsRequest {
   String ip;
+  bool? details;
 
   IpdemographicsRequest({
     required this.ip,
+    this.details,
   });
 
   Map<String, dynamic> toJson() => {
       'ip': ip,
+      if (details != null) 'details': details,
     };
 }

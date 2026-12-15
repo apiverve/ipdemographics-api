@@ -50,6 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [ip] (required) - IPv4 or IPv6 address [format: ip]
+/// * [details] - Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden
 class IpdemographicsClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class IpdemographicsClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'ip': ValidationRule(type: 'string', required: true, format: 'ip'),
+    'details': ValidationRule(type: 'boolean', required: false),
   };
 
   IpdemographicsClient(this.apiKey, {
