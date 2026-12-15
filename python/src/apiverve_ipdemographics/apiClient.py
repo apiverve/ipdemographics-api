@@ -24,7 +24,8 @@ class ValidationError(IpdemographicsAPIClientError):
 class IpdemographicsAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "ip": {"type": "string", "required": True, "format": "ip"}
+        "ip": {"type": "string", "required": True, "format": "ip"},
+        "details": {"type": "boolean", "required": False, "default": False}
     }
 
     # Format validation patterns

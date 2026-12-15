@@ -1,10 +1,10 @@
 [project]
 name = "apiverve-ipdemographics"
-version = "1.2.7"
+version = "1.2.8"
 authors = [
   { name="APIVerve", email="hello@apiverve.com" },
 ]
-description = "IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null."
+description = "IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age."
 keywords = ["ip demographics", "ip location demographics", "geolocation demographics", "ip to demographics", "visitor demographics"]
 readme = "README.md"
 requires-python = ">=3.9"

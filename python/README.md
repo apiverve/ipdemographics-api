@@ -1,7 +1,7 @@
 IP Demographics API
 ============
 
-IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null.
+IP Demographics combines IP geolocation with Census demographic data to provide demographic information for any IP address. Get location, income, education, and housing data based on the IP's geographic location. Demographics cover US ZIP codes; other locations return the location with demographics set to null. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 
 [![PyPI version](https://img.shields.io/pypi/v/apiverve-ipdemographics.svg)](https://pypi.org/project/apiverve-ipdemographics/)
@@ -43,7 +43,10 @@ from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient
 # Initialize the client with your APIVerve API key
 api = IpdemographicsAPIClient("[YOUR_API_KEY]")
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 try:
     # Make the API call
@@ -81,7 +84,10 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 ```
 
 ###### Simple Request
@@ -101,33 +107,55 @@ print(result)
   "status": "ok",
   "error": null,
   "data": {
-    "ip": "8.8.8.8",
+    "ip": "173.172.81.20",
     "location": {
-      "zip": "94043",
-      "city": "Mountain View",
-      "state": "California",
-      "stateCode": "CA",
+      "zip": "68512",
+      "city": "Lincoln",
+      "state": "Nebraska",
+      "stateCode": "NE",
       "country": "United States",
       "countryCode": "US",
-      "latitude": 37.4056,
-      "longitude": -122.0775,
-      "timezone": "America/Los_Angeles"
+      "latitude": 40.7579,
+      "longitude": -96.6962,
+      "timezone": "America/Chicago"
     },
     "demographics": {
-      "population": 81234,
-      "medianAge": 34.5,
-      "medianHouseholdIncome": 142567,
-      "perCapitaIncome": 78234,
-      "medianHomeValue": 1875000,
-      "collegeEducatedPct": 68.3,
-      "unemploymentRate": 3.2,
-      "homeOwnershipRate": 45.6
+      "population": 13802,
+      "medianAge": 38.8,
+      "medianHouseholdIncome": 104448,
+      "perCapitaIncome": 57038,
+      "medianHomeValue": 322400,
+      "collegeEducatedPct": 51.1,
+      "unemploymentRate": 3,
+      "homeOwnershipRate": 65.6
     },
-    "acsYear": 2022,
+    "acsYear": 2024,
     "formatted": {
-      "medianHouseholdIncome": "$142,567",
-      "perCapitaIncome": "$78,234",
-      "medianHomeValue": "$1,875,000"
+      "medianHouseholdIncome": "$104,448",
+      "perCapitaIncome": "$57,038",
+      "medianHomeValue": "$322,400"
+    },
+    "details": {
+      "households": 5841,
+      "age": {
+        "under18Pct": 21.3,
+        "over65Pct": 18.8
+      },
+      "commute": {
+        "meanMinutes": 20.3,
+        "driveAlonePct": 74.4,
+        "publicTransitPct": 0.1,
+        "walkedPct": 0.3,
+        "workFromHomePct": 13.9
+      },
+      "broadbandPct": 96.3,
+      "healthInsuredPct": 95.7,
+      "povertyRate": 6.6,
+      "otherLanguagePct": 12.1,
+      "veteranPct": 6,
+      "giniIndex": 0.4227,
+      "medianYearBuilt": 2000,
+      "rentBurdenPct": 23.8
     }
   }
 }
@@ -146,7 +174,10 @@ from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient, Ipdemogra
 
 api = IpdemographicsAPIClient("[YOUR_API_KEY]")
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 try:
     result = api.execute(query)
@@ -167,7 +198,10 @@ from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient, Ipdemogra
 
 api = IpdemographicsAPIClient("[YOUR_API_KEY]")
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 try:
     result = api.execute(query)
@@ -201,7 +235,10 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient, IpdemographicsAPIClientError
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 # Using context manager ensures proper cleanup
 with IpdemographicsAPIClient("[YOUR_API_KEY]") as api:
@@ -227,7 +264,10 @@ from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient
 # Enable debug mode
 api = IpdemographicsAPIClient("[YOUR_API_KEY]", debug=True)
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 # Debug information will be printed to console
 result = api.execute(query)
@@ -242,7 +282,10 @@ from apiverve_ipdemographics.apiClient import IpdemographicsAPIClient
 
 api = IpdemographicsAPIClient("[YOUR_API_KEY]")
 
-query = { "ip": "173.172.81.20" }
+query = {
+    "ip": "173.172.81.20",
+    "details": true
+}
 
 try:
     result = api.execute(query)
