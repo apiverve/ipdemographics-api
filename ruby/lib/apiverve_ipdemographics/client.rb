@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Ipdemographics::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ ip: "173.172.81.20" })
+    #   response = client.execute({ ip: "173.172.81.20", details: true })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/ipdemographics?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'ip' => { type: 'string', required: true, format: 'ip' } }
+      VALIDATION_RULES = { 'ip' => { type: 'string', required: true, format: 'ip' }, 'details' => { type: 'boolean', required: false } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
